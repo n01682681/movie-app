@@ -1,0 +1,13 @@
+doctype html
+html
+  head
+    title Home
+  body
+    if username
+      h1 Welcome, #{username}!
+      ul
+        li: a(href='/movies') 🎬 View Movies
+        li: a(href='/logout') 🔒 Logout
+    else
+      h1 Welcome!
+      a(href='/login') 🔑 Login

@@ -1,0 +1,37 @@
+doctype html
+html
+  head
+    title Your Movies
+  body
+    h1 Hello #{username}, here are your movies:
+
+    // Search Form
+    form(action="/movies/search" method="GET")
+      input(type="text" name="title" placeholder="Search by title" value=searchQuery)
+      button(type="submit") 🔍 Search
+
+    br
+
+    // Movie List
+    if movies.length > 0
+      each movie in movies
+        div(style="margin-bottom: 20px; padding: 10px; border: 1px solid #ccc;")
+          h2 #{movie.title} (#{movie.year})
+          p #{movie.description}
+          form(action=`/movies/delete/${movie._id}` method="POST")
+            button(type="submit" style="color: red") 🗑️ Delete
+    else
+      p No movies found.
+
+    h2 ➕ Add a New Movie
+    form(action="/movies/add" method="POST")
+      input(type="text" name="title" placeholder="Movie Title" required)
+      input(type="number" name="year" placeholder="Release Year" required)
+      textarea(name="description" placeholder="Movie Description" required)
+      br
+      button(type="submit") Add Movie
+
+    br
+    a(href='/') ⬅️ Back to Home
+    br
+    a(href='/movies/all') 🌍 View All Movies by Everyone

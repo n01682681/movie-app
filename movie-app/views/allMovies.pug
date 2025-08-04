@@ -1,0 +1,15 @@
+doctype html
+html
+  head
+    title All Movies
+  body
+    h1 🌍 All Movies from All Users
+
+    each movie in movies
+      div(style="margin-bottom: 20px; padding: 10px; border: 1px solid #ccc;")
+        h2 #{movie.title} (#{movie.year})
+        p #{movie.description}
+        small Saved by: #{movie.username}
+
+    br
+    a(href='/movies') ⬅️ Back to My Movies

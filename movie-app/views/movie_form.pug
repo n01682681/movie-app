@@ -1,0 +1,28 @@
+doctype html
+html
+  head
+    title= movie ? 'Edit Movie' : 'Add Movie'
+  body
+    h1= movie ? 'Edit Movie' : 'Add Movie'
+
+    form(action= movie ? `/movies/edit/${movie._id}` : '/movies/add', method="POST")
+      div
+        label(for="title") Title:
+        input(type="text", name="title", required, value=movie ? movie.title : '')
+      div
+        label(for="description") Description:
+        textarea(name="description", required)= movie ? movie.description : ''
+      div
+        label(for="year") Year:
+        input(type="number", name="year", required, value=movie ? movie.year : '')
+      div
+        label(for="genres") Genres (comma separated):
+        input(type="text", name="genres", required, value=movie ? movie.genres.join(', ') : '')
+      div
+        label(for="rating") Rating:
+        input(type="number", name="rating", step="0.1", min="0", max="10", value=movie ? movie.rating : '')
+
+      button(type="submit") Submit
+
+    br
+    a(href="/movies") ← Back to Movies
